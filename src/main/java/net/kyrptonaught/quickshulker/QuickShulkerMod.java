@@ -30,20 +30,20 @@ public class QuickShulkerMod implements ModInitializer, RegisterQuickShulker {
         config.load();
         OpenShulkerPacket.registerReceivePacket();
         QuickBundlePacket.registerReceivePacket();
-        UseItemCallback.EVENT.register((player, world, hand) -> {
-            ItemStack stack = player.getStackInHand(hand);
-            if (!world.isClient) {
+        UseItemCallback.EVENT.register((Silian_player, Silian_world, Silian_hand) -> {
+            ItemStack Silian_stack = Silian_player.getStackInHand(Silian_hand);
+            if (!Silian_world.isClient) {
                 if (QuickShulkerMod.getConfig().rightClickToOpen) {
-                    if (Util.isOpenableItem(stack) && Util.canOpenInHand(stack)) {
-                        if (hand == Hand.MAIN_HAND)
-                            Util.openItem(player, 0, player.getInventory().selectedSlot);
-                        else Util.openItem(player, 0, PlayerInventory.OFF_HAND_SLOT);
+                    if (Util.isOpenableItem(Silian_stack) && Util.canOpenInHand(Silian_stack)) {
+                        if (Silian_hand == Hand.MAIN_HAND)
+                            Util.openItem(Silian_player, 0, Silian_player.getInventory().selectedSlot);
+                        else Util.openItem(Silian_player, 0, PlayerInventory.OFF_HAND_SLOT);
 
-                        return TypedActionResult.success(stack);
+                        return TypedActionResult.success(Silian_stack);
                     }
                 }
             }
-            return TypedActionResult.pass(stack);
+            return TypedActionResult.pass(Silian_stack);
         });
         FabricLoader.getInstance().getEntrypoints(MOD_ID, RegisterQuickShulker.class).forEach(RegisterQuickShulker::registerProviders);
     }
@@ -58,8 +58,8 @@ public class QuickShulkerMod implements ModInitializer, RegisterQuickShulker {
             new QuickOpenableRegistry.Builder()
                     .setItem(ShulkerBoxBlock.class)
                     .supportsBundleing(true)
-                    .setOpenAction(((player, stack) -> player.openHandledScreen(new SimpleNamedScreenHandlerFactory((i, playerInventory, playerEntity) ->
-                            new ShulkerBoxScreenHandler(i, player.getInventory(), new ItemStackInventory(stack, 27)), stack.hasCustomName() ? stack.getName() : Text.translatable("container.shulkerBox")))))
+                    .setOpenAction(((Silian_player, Silian_stack) -> Silian_player.openHandledScreen(new SimpleNamedScreenHandlerFactory((Silian_i, Silian_playerInventory, Silian_playerEntity) ->
+                            new ShulkerBoxScreenHandler(Silian_i, Silian_player.getInventory(), new ItemStackInventory(Silian_stack, 27)), Silian_stack.hasCustomName() ? Silian_stack.getName() : Text.translatable("container.shulkerBox")))))
                     .register();
 
         if (getConfig().quickEChest)
@@ -67,24 +67,24 @@ public class QuickShulkerMod implements ModInitializer, RegisterQuickShulker {
                     .setItem(EnderChestBlock.class)
                     .supportsBundleing(true)
                     .ignoreSingleStackCheck(true)
-                    .setOpenAction(((player, stack) -> player.openHandledScreen(new SimpleNamedScreenHandlerFactory((i, playerInventory, playerEntity) ->
-                            GenericContainerScreenHandler.createGeneric9x3(i, playerInventory, player.getEnderChestInventory()), Text.translatable("container.enderchest")))))
+                    .setOpenAction(((Silian_player, Silian_stack) -> Silian_player.openHandledScreen(new SimpleNamedScreenHandlerFactory((Silian_i, Silian_playerInventory, Silian_playerEntity) ->
+                            GenericContainerScreenHandler.createGeneric9x3(Silian_i, Silian_playerInventory, Silian_player.getEnderChestInventory()), Text.translatable("container.enderchest")))))
                     .register();
 
         if (getConfig().quickCraftingTables)
             new QuickOpenableRegistry.Builder()
                     .setItem(CraftingTableBlock.class)
                     .ignoreSingleStackCheck(true)
-                    .setOpenAction(((player, stack) -> player.openHandledScreen(new SimpleNamedScreenHandlerFactory((i, playerInventory, playerEntity) ->
-                            new CraftingScreenHandler(i, playerInventory, ScreenHandlerContext.create(player.getEntityWorld(), player.getBlockPos())), Text.translatable("container.crafting")))))
+                    .setOpenAction(((Silian_player, Silian_stack) -> Silian_player.openHandledScreen(new SimpleNamedScreenHandlerFactory((Silian_i, Silian_playerInventory, Silian_playerEntity) ->
+                            new CraftingScreenHandler(Silian_i, Silian_playerInventory, ScreenHandlerContext.create(Silian_player.getEntityWorld(), Silian_player.getBlockPos())), Text.translatable("container.crafting")))))
                     .register();
 
         if (getConfig().quickStonecutter)
             new QuickOpenableRegistry.Builder()
                     .setItem(StonecutterBlock.class)
                     .ignoreSingleStackCheck(true)
-                    .setOpenAction(((player, stack) -> player.openHandledScreen(new SimpleNamedScreenHandlerFactory((i, playerInventory, playerEntity) ->
-                            new StonecutterScreenHandler(i, playerInventory, ScreenHandlerContext.create(player.getEntityWorld(), player.getBlockPos())), Text.translatable("container.stonecutter")))))
+                    .setOpenAction(((Silian_player, Silian_stack) -> Silian_player.openHandledScreen(new SimpleNamedScreenHandlerFactory((Silian_i, Silian_playerInventory, Silian_playerEntity) ->
+                            new StonecutterScreenHandler(Silian_i, Silian_playerInventory, ScreenHandlerContext.create(Silian_player.getEntityWorld(), Silian_player.getBlockPos())), Text.translatable("container.stonecutter")))))
                     .register();
     }
 }

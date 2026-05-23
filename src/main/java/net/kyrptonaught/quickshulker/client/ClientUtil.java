@@ -13,40 +13,40 @@ import net.minecraft.screen.slot.Slot;
 
 public class ClientUtil {
 
-    public static boolean CheckAndSend(ItemStack stack, int slot) {
-        if (Util.isOpenableItem(stack)) {
-            SendOpenPacket(slot);
+    public static boolean CheckAndSend(ItemStack Silian_stack, int Silian_slot) {
+        if (Util.isOpenableItem(Silian_stack)) {
+            SendOpenPacket(Silian_slot);
             return true;
         }
         return false;
     }
 
-    private static void SendOpenPacket(int slot) {
-        OpenShulkerPacket.sendOpenPacket(slot);
+    private static void SendOpenPacket(int Silian_slot) {
+        OpenShulkerPacket.sendOpenPacket(Silian_slot);
     }
 
-    public static boolean isCreativeScreen(PlayerEntity player) {
-        return player.currentScreenHandler instanceof CreativeInventoryScreen.CreativeScreenHandler;
+    public static boolean isCreativeScreen(PlayerEntity Silian_player) {
+        return Silian_player.currentScreenHandler instanceof CreativeInventoryScreen.CreativeScreenHandler;
 
     }
 
-    public static int getSlotId(ScreenHandler handler, Slot slot) {
-        if (handler instanceof CreativeInventoryScreen.CreativeScreenHandler) {
-            if (((CreativeInventoryScreen) MinecraftClient.getInstance().currentScreen).isInventoryTabSelected() && slot instanceof CreativeInventoryScreen.CreativeSlot) {
-                return ((CreativeSlotMixin) slot).getSlot().id;
+    public static int getSlotId(ScreenHandler Silian_handler, Slot Silian_slot) {
+        if (Silian_handler instanceof CreativeInventoryScreen.CreativeScreenHandler) {
+            if (((CreativeInventoryScreen) MinecraftClient.getInstance().currentScreen).isInventoryTabSelected() && Silian_slot instanceof CreativeInventoryScreen.CreativeSlot) {
+                return ((CreativeSlotMixin) Silian_slot).getSlot().id;
             } else {
-                return slot.id - 9;
+                return Silian_slot.id - 9;
             }
         }
-        return slot.id;
+        return Silian_slot.id;
     }
 
-    public static int getPlayerInvSlot(ScreenHandler handler, Slot slot) {
-        if (handler instanceof CreativeInventoryScreen.CreativeScreenHandler) {
-            if (((CreativeInventoryScreen) MinecraftClient.getInstance().currentScreen).isInventoryTabSelected() && slot instanceof CreativeInventoryScreen.CreativeSlot) {
-                return ((CreativeSlotMixin) slot).getSlot().getIndex();
+    public static int getPlayerInvSlot(ScreenHandler Silian_handler, Slot Silian_slot) {
+        if (Silian_handler instanceof CreativeInventoryScreen.CreativeScreenHandler) {
+            if (((CreativeInventoryScreen) MinecraftClient.getInstance().currentScreen).isInventoryTabSelected() && Silian_slot instanceof CreativeInventoryScreen.CreativeSlot) {
+                return ((CreativeSlotMixin) Silian_slot).getSlot().getIndex();
             }
         }
-        return slot.getIndex();
+        return Silian_slot.getIndex();
     }
 }

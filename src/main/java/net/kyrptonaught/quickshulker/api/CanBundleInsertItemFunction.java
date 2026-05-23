@@ -6,8 +6,8 @@ import net.minecraft.item.ItemStack;
 
 @FunctionalInterface
 public interface CanBundleInsertItemFunction {
-    CanBundleInsertItemFunction ALWAYS = (player, inventory, hostStack, insertStack) -> true;
+    CanBundleInsertItemFunction ALWAYS = (Silian_player, Silian_inventory, Silian_hostStack, Silian_insertStack) -> true;
 
-    boolean canBundleInsertItem(PlayerEntity player, Inventory inventory, ItemStack hostStack, ItemStack insertStack);
+    boolean canBundleInsertItem(PlayerEntity Silian_player, Inventory Silian_inventory, ItemStack Silian_hostStack, ItemStack Silian_insertStack);
 
 }

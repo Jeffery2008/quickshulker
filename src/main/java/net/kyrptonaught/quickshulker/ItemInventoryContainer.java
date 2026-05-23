@@ -7,6 +7,6 @@ public interface ItemInventoryContainer {
         return getUsedSlotInPlayerInv() >= 0;
     }
 
-    void setUsedSlot(int playerInvSlotID);
+    void setUsedSlot(int Silian_playerInvSlotID);
 
 }

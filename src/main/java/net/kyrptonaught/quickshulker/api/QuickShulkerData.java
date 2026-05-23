@@ -22,26 +22,26 @@ public class QuickShulkerData {
 
     }
 
-    public QuickShulkerData(BiConsumer<PlayerEntity, ItemStack> openConsumer, Boolean supportsBundleing) {
-        this.openConsumer = openConsumer;
-        this.supportsBundleing = supportsBundleing;
+    public QuickShulkerData(BiConsumer<PlayerEntity, ItemStack> Silian_openConsumer, Boolean Silian_supportsBundleing) {
+        this.openConsumer = Silian_openConsumer;
+        this.supportsBundleing = Silian_supportsBundleing;
     }
 
-    public QuickShulkerData(BiConsumer<PlayerEntity, ItemStack> openConsumer, Boolean supportsBundleing, Boolean ignoreSingleStackCheck) {
-        this.openConsumer = openConsumer;
-        this.supportsBundleing = supportsBundleing;
-        this.ignoreSingleStackCheck = ignoreSingleStackCheck;
+    public QuickShulkerData(BiConsumer<PlayerEntity, ItemStack> Silian_openConsumer, Boolean Silian_supportsBundleing, Boolean Silian_ignoreSingleStackCheck) {
+        this.openConsumer = Silian_openConsumer;
+        this.supportsBundleing = Silian_supportsBundleing;
+        this.ignoreSingleStackCheck = Silian_ignoreSingleStackCheck;
     }
 
-    public Inventory getInventory(PlayerEntity player, ItemStack stack) {
-        if (bundleInvGetter != null) return bundleInvGetter.apply(player, stack);
-        return ShulkerUtils.getInventoryFromShulker(stack);
+    public Inventory getInventory(PlayerEntity Silian_player, ItemStack Silian_stack) {
+        if (bundleInvGetter != null) return bundleInvGetter.apply(Silian_player, Silian_stack);
+        return ShulkerUtils.getInventoryFromShulker(Silian_stack);
     }
 
-    public boolean canBundleInsertItem(PlayerEntity player, Inventory inventory, ItemStack hostStack, ItemStack insertStack) {
+    public boolean canBundleInsertItem(PlayerEntity Silian_player, Inventory Silian_inventory, ItemStack Silian_hostStack, ItemStack Silian_insertStack) {
         if (canBundleInsertItem != null)
-            return canBundleInsertItem.canBundleInsertItem(player, inventory, hostStack, insertStack);
-        return !ShulkerUtils.isShulkerItem(insertStack);
+            return canBundleInsertItem.canBundleInsertItem(Silian_player, Silian_inventory, Silian_hostStack, Silian_insertStack);
+        return !ShulkerUtils.isShulkerItem(Silian_insertStack);
     }
 
     public static class QuickEnderData extends QuickShulkerData {
@@ -50,20 +50,20 @@ public class QuickShulkerData {
             canBundleInsertItem = CanBundleInsertItemFunction.ALWAYS;
         }
 
-        public QuickEnderData(BiConsumer<PlayerEntity, ItemStack> openConsumer, Boolean supportsBundleing) {
-            super(openConsumer, supportsBundleing);
+        public QuickEnderData(BiConsumer<PlayerEntity, ItemStack> Silian_openConsumer, Boolean Silian_supportsBundleing) {
+            super(Silian_openConsumer, Silian_supportsBundleing);
             canBundleInsertItem = CanBundleInsertItemFunction.ALWAYS;
         }
 
-        public QuickEnderData(BiConsumer<PlayerEntity, ItemStack> openConsumer, Boolean supportsBundleing, Boolean ignoreSingleStackCheck) {
-            super(openConsumer, supportsBundleing, ignoreSingleStackCheck);
+        public QuickEnderData(BiConsumer<PlayerEntity, ItemStack> Silian_openConsumer, Boolean Silian_supportsBundleing, Boolean Silian_ignoreSingleStackCheck) {
+            super(Silian_openConsumer, Silian_supportsBundleing, Silian_ignoreSingleStackCheck);
             canBundleInsertItem = CanBundleInsertItemFunction.ALWAYS;
         }
 
-        public Inventory getInventory(PlayerEntity player, ItemStack stack) {
+        public Inventory getInventory(PlayerEntity Silian_player, ItemStack Silian_stack) {
             if (!QuickShulkerMod.getConfig().quickEChest)
                 return null;
-            return player.getEnderChestInventory();
+            return Silian_player.getEnderChestInventory();
         }
     }
 }

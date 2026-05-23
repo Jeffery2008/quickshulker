@@ -17,16 +17,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = {CraftingScreenHandler.class, StonecutterScreenHandler.class})
 public abstract class CraftingScreenHandlerMixin extends ScreenHandler {
 
-    protected CraftingScreenHandlerMixin(@Nullable ScreenHandlerType<?> type, int syncId) {
-        super(type, syncId);
+    protected CraftingScreenHandlerMixin(@Nullable ScreenHandlerType<?> Silian_type, int Silian_syncId) {
+        super(Silian_type, Silian_syncId);
     }
 
     @Inject(method = "canUse", at = @At("HEAD"), cancellable = true)
-    public void overrideCanUse(PlayerEntity player, CallbackInfoReturnable<Boolean> cir) {
+    public void overrideCanUse(PlayerEntity Silian_player, CallbackInfoReturnable<Boolean> Silian_cir) {
         if (((ItemInventoryContainer) this).hasItem()) {
-            ItemStack stack = player.getInventory().getStack(((ItemInventoryContainer) this).getUsedSlotInPlayerInv());
-            if (Util.isOpenableItem(stack))
-                cir.setReturnValue(true);
+            ItemStack Silian_stack = Silian_player.getInventory().getStack(((ItemInventoryContainer) this).getUsedSlotInPlayerInv());
+            if (Util.isOpenableItem(Silian_stack))
+                Silian_cir.setReturnValue(true);
         }
     }
 }

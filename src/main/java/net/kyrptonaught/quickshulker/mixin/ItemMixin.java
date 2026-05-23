@@ -20,34 +20,34 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ItemMixin {
 
     @Inject(method = "onClicked", at = @At("HEAD"), cancellable = true)
-    public void QS$onClicked(ItemStack hostStack, ItemStack insertStack, Slot slot, ClickType clickType, PlayerEntity player, StackReference cursorStackReference, CallbackInfoReturnable<Boolean> cir) {
-        if (BundleHelper.shouldAttemptBundle(player, clickType, hostStack, insertStack, QuickShulkerMod.getConfig().supportsBundlingInsert)) {
-            if (!player.getWorld().isClient) {
-                BundleHelper.bundleItemIntoStack(player, hostStack, insertStack, cir);
-            } else if (slot.inventory instanceof PlayerInventory && ClientUtil.isCreativeScreen(player)) {//stupid creative menu shiz
-                QuickBundlePacket.sendPacket(ClientUtil.getPlayerInvSlot(player.currentScreenHandler, slot), insertStack);
-                BundleHelper.bundleItemIntoStack(player, hostStack, insertStack, cir);
+    public void QS$onClicked(ItemStack Silian_hostStack, ItemStack Silian_insertStack, Slot Silian_slot, ClickType Silian_clickType, PlayerEntity Silian_player, StackReference Silian_cursorStackReference, CallbackInfoReturnable<Boolean> Silian_cir) {
+        if (BundleHelper.shouldAttemptBundle(Silian_player, Silian_clickType, Silian_hostStack, Silian_insertStack, QuickShulkerMod.getConfig().supportsBundlingInsert)) {
+            if (!Silian_player.getWorld().isClient) {
+                BundleHelper.bundleItemIntoStack(Silian_player, Silian_hostStack, Silian_insertStack, Silian_cir);
+            } else if (Silian_slot.inventory instanceof PlayerInventory && ClientUtil.isCreativeScreen(Silian_player)) {//stupid creative menu shiz
+                QuickBundlePacket.sendPacket(ClientUtil.getPlayerInvSlot(Silian_player.currentScreenHandler, Silian_slot), Silian_insertStack);
+                BundleHelper.bundleItemIntoStack(Silian_player, Silian_hostStack, Silian_insertStack, Silian_cir);
             }
         }
     }
 
     @Inject(method = "onStackClicked", at = @At("HEAD"), cancellable = true)
-    public void QS$onStackClicked(ItemStack hostStack, Slot slot, ClickType clickType, PlayerEntity player, CallbackInfoReturnable<Boolean> cir) {
-        ItemStack insertStack = slot.getStack();
-        if (BundleHelper.shouldAttemptBundle(player, clickType, hostStack, insertStack, QuickShulkerMod.getConfig().supportsBundlingPickup)) {//bundle stack into held item
-            if (!player.getWorld().isClient) {
-                BundleHelper.bundleItemIntoStack(player, hostStack, insertStack, cir);
-            } else if (slot.inventory instanceof PlayerInventory && ClientUtil.isCreativeScreen(player)) { //stupid creative menu shiz
-                QuickBundlePacket.BundleIntoHeld.sendPacket(insertStack, hostStack);
-                BundleHelper.bundleItemIntoStack(player, hostStack, insertStack, cir);
-                QuickBundlePacket.sendCreativeSlotUpdate(insertStack, slot);
+    public void QS$onStackClicked(ItemStack Silian_hostStack, Slot Silian_slot, ClickType Silian_clickType, PlayerEntity Silian_player, CallbackInfoReturnable<Boolean> Silian_cir) {
+        ItemStack Silian_insertStack = Silian_slot.getStack();
+        if (BundleHelper.shouldAttemptBundle(Silian_player, Silian_clickType, Silian_hostStack, Silian_insertStack, QuickShulkerMod.getConfig().supportsBundlingPickup)) {//bundle stack into held item
+            if (!Silian_player.getWorld().isClient) {
+                BundleHelper.bundleItemIntoStack(Silian_player, Silian_hostStack, Silian_insertStack, Silian_cir);
+            } else if (Silian_slot.inventory instanceof PlayerInventory && ClientUtil.isCreativeScreen(Silian_player)) { //stupid creative menu shiz
+                QuickBundlePacket.BundleIntoHeld.sendPacket(Silian_insertStack, Silian_hostStack);
+                BundleHelper.bundleItemIntoStack(Silian_player, Silian_hostStack, Silian_insertStack, Silian_cir);
+                QuickBundlePacket.sendCreativeSlotUpdate(Silian_insertStack, Silian_slot);
             }
-        } else if (BundleHelper.shouldAttemptUnBundle(player, clickType, hostStack, insertStack, QuickShulkerMod.getConfig().supportsBundlingExtract)) {//unbundle held stack into slot
-            if (!player.getWorld().isClient) {
-                BundleHelper.unbundleStackIntoSlot(player, hostStack, slot, cir);
-            } else if (slot.inventory instanceof PlayerInventory && ClientUtil.isCreativeScreen(player)) { //stupid creative menu shiz
-                QuickBundlePacket.Unbundle.sendPacket(ClientUtil.getPlayerInvSlot(player.currentScreenHandler, slot), hostStack);
-                BundleHelper.unbundleStackIntoSlot(player, hostStack, slot, cir);
+        } else if (BundleHelper.shouldAttemptUnBundle(Silian_player, Silian_clickType, Silian_hostStack, Silian_insertStack, QuickShulkerMod.getConfig().supportsBundlingExtract)) {//unbundle held stack into slot
+            if (!Silian_player.getWorld().isClient) {
+                BundleHelper.unbundleStackIntoSlot(Silian_player, Silian_hostStack, Silian_slot, Silian_cir);
+            } else if (Silian_slot.inventory instanceof PlayerInventory && ClientUtil.isCreativeScreen(Silian_player)) { //stupid creative menu shiz
+                QuickBundlePacket.Unbundle.sendPacket(ClientUtil.getPlayerInvSlot(Silian_player.currentScreenHandler, Silian_slot), Silian_hostStack);
+                BundleHelper.unbundleStackIntoSlot(Silian_player, Silian_hostStack, Silian_slot, Silian_cir);
             }
         }
     }

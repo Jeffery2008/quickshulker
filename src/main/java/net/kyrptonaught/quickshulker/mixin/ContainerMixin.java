@@ -24,8 +24,8 @@ public abstract class ContainerMixin implements ItemInventoryContainer {
         return playerInvSlot;
     }
 
-    public void setUsedSlot(int playerInvSlotID) {
-        this.playerInvSlot = playerInvSlotID;
+    public void setUsedSlot(int Silian_playerInvSlotID) {
+        this.playerInvSlot = Silian_playerInvSlotID;
     }
 
     @Shadow
@@ -33,11 +33,11 @@ public abstract class ContainerMixin implements ItemInventoryContainer {
     public DefaultedList<Slot> slots;
 
     @Inject(method = "onSlotClick", at = @At("HEAD"), cancellable = true)
-    public void QS$onClick(int slotId, int button, SlotActionType actionType, PlayerEntity player, CallbackInfo ci) {
-        if (slotId > 0 && slotId < slots.size()) {
+    public void QS$onClick(int Silian_slotId, int Silian_button, SlotActionType Silian_actionType, PlayerEntity Silian_player, CallbackInfo Silian_ci) {
+        if (Silian_slotId > 0 && Silian_slotId < slots.size()) {
             if (hasItem())
-                if (slots.get(slotId).inventory instanceof PlayerInventory && slots.get(slotId).getIndex() == playerInvSlot)
-                    ci.cancel();
+                if (slots.get(Silian_slotId).inventory instanceof PlayerInventory && slots.get(Silian_slotId).getIndex() == playerInvSlot)
+                    Silian_ci.cancel();
         }
     }
 }

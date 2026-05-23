@@ -21,20 +21,20 @@ public class QuickShulkerModClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        ClientTickEvents.START_WORLD_TICK.register(clientWorld -> {
+        ClientTickEvents.START_WORLD_TICK.register(Silian_clientWorld -> {
             if (MinecraftClient.getInstance().currentScreen == null && QuickShulkerMod.getConfig().keybind) {
-                PlayerEntity player = MinecraftClient.getInstance().player;
-                if (getKeybinding().isKeybindPressed() && player != null) {
-                    if (player.getMainHandStack().isEmpty() && !player.getOffHandStack().isEmpty())
-                        ClientUtil.CheckAndSend(player.getOffHandStack(), 45);
+                PlayerEntity Silian_player = MinecraftClient.getInstance().player;
+                if (getKeybinding().isKeybindPressed() && Silian_player != null) {
+                    if (Silian_player.getMainHandStack().isEmpty() && !Silian_player.getOffHandStack().isEmpty())
+                        ClientUtil.CheckAndSend(Silian_player.getOffHandStack(), 45);
                     else
-                        ClientUtil.CheckAndSend(player.getMainHandStack(), 36 + player.getInventory().selectedSlot);
+                        ClientUtil.CheckAndSend(Silian_player.getMainHandStack(), 36 + Silian_player.getInventory().selectedSlot);
                 }
             }
         });
-        ClientPlayNetworking.registerGlobalReceiver(OpenInventoryPacket.OPEN_INV, (client, handler, packet, sender) -> {
-            client.execute(() -> {
-                client.setScreen(new InventoryScreen(client.player));
+        ClientPlayNetworking.registerGlobalReceiver(OpenInventoryPacket.OPEN_INV, (Silian_client, Silian_handler, Silian_packet, Silian_sender) -> {
+            Silian_client.execute(() -> {
+                Silian_client.setScreen(new InventoryScreen(Silian_client.player));
             });
         });
         FabricLoader.getInstance().getEntrypoints(QuickShulkerMod.MOD_ID + "_client", RegisterQuickShulkerClient.class).forEach(RegisterQuickShulkerClient::registerClient);
@@ -43,7 +43,7 @@ public class QuickShulkerModClient implements ClientModInitializer {
                 "key.quickshulker.config.keybinding",
                 "key.categories.quickshulker",
                 getKeybinding(),
-                setKey -> QuickShulkerMod.config.save()
+                Silian_setKey -> QuickShulkerMod.config.save()
         ));
     }
 

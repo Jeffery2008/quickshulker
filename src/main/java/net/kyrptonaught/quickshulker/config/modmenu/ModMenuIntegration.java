@@ -19,35 +19,35 @@ public class ModMenuIntegration implements ModMenuApi {
 
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return (screen) -> {
-            ConfigOptions options = QuickShulkerMod.getConfig();
+        return (Silian_screen) -> {
+            ConfigOptions Silian_options = QuickShulkerMod.getConfig();
 
-            ConfigScreen configScreen = new ConfigScreen(screen, Text.translatable("key.quickshulker.config.category.title"));
-            configScreen.setSavingEvent(() -> {
+            ConfigScreen Silian_configScreen = new ConfigScreen(Silian_screen, Text.translatable("key.quickshulker.config.category.title"));
+            Silian_configScreen.setSavingEvent(() -> {
                 QuickShulkerMod.config.save();
             });
-            ConfigSection activationSection = new ConfigSection(configScreen, Text.translatable("key.quickshulker.config.category.activation"));
-            activationSection.addConfigItem(new KeybindItem(Text.translatable("key.quickshulker.config.keybinding"), options.keybinding.rawKey, ConfigOptions.defualtKeybind).setSaveConsumer(value -> options.keybinding.setRaw(value)));
-            activationSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.keybind"), options.keybind, true).setSaveConsumer(value -> options.keybind = value));
-            activationSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.rightClick"), options.rightClickToOpen, true).setSaveConsumer(value -> options.rightClickToOpen = value));
-            activationSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.keybindInInv"), options.keybingInInv, true).setSaveConsumer(value -> options.keybingInInv = value));
-            activationSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.rightClickInInv"), options.rightClickInv, true).setSaveConsumer(value -> options.rightClickInv = value));
+            ConfigSection Silian_activationSection = new ConfigSection(Silian_configScreen, Text.translatable("key.quickshulker.config.category.activation"));
+            Silian_activationSection.addConfigItem(new KeybindItem(Text.translatable("key.quickshulker.config.keybinding"), Silian_options.keybinding.rawKey, ConfigOptions.defualtKeybind).setSaveConsumer(Silian_value -> Silian_options.keybinding.setRaw(Silian_value)));
+            Silian_activationSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.keybind"), Silian_options.keybind, true).setSaveConsumer(Silian_value -> Silian_options.keybind = Silian_value));
+            Silian_activationSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.rightClick"), Silian_options.rightClickToOpen, true).setSaveConsumer(Silian_value -> Silian_options.rightClickToOpen = Silian_value));
+            Silian_activationSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.keybindInInv"), Silian_options.keybingInInv, true).setSaveConsumer(Silian_value -> Silian_options.keybingInInv = Silian_value));
+            Silian_activationSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.rightClickInInv"), Silian_options.rightClickInv, true).setSaveConsumer(Silian_value -> Silian_options.rightClickInv = Silian_value));
 
-            ConfigSection optionsSection = new ConfigSection(configScreen, Text.translatable("key.quickshulker.config.category.options"));
-            optionsSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.rightClickClose"), options.rightClickClose, false).setSaveConsumer(value -> options.rightClickClose = value));
+            ConfigSection Silian_optionsSection = new ConfigSection(Silian_configScreen, Text.translatable("key.quickshulker.config.category.options"));
+            Silian_optionsSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.rightClickClose"), Silian_options.rightClickClose, false).setSaveConsumer(Silian_value -> Silian_options.rightClickClose = Silian_value));
 
-            SubItem subItem = (SubItem) optionsSection.addConfigItem(new SubItem(Text.translatable("key.quickshulker.config.category.bundleing"), true));
-            subItem.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.supportsBundlingInsert"), options.supportsBundlingInsert, true).setSaveConsumer(value -> options.supportsBundlingInsert = value));
-            subItem.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.supportsBundlingPickup"), options.supportsBundlingPickup, true).setSaveConsumer(value -> options.supportsBundlingPickup = value));
-            subItem.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.supportsBundlingExtract"), options.supportsBundlingExtract, true).setSaveConsumer(value -> options.supportsBundlingExtract = value));
+            SubItem Silian_subItem = (SubItem) Silian_optionsSection.addConfigItem(new SubItem(Text.translatable("key.quickshulker.config.category.bundleing"), true));
+            Silian_subItem.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.supportsBundlingInsert"), Silian_options.supportsBundlingInsert, true).setSaveConsumer(Silian_value -> Silian_options.supportsBundlingInsert = Silian_value));
+            Silian_subItem.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.supportsBundlingPickup"), Silian_options.supportsBundlingPickup, true).setSaveConsumer(Silian_value -> Silian_options.supportsBundlingPickup = Silian_value));
+            Silian_subItem.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.supportsBundlingExtract"), Silian_options.supportsBundlingExtract, true).setSaveConsumer(Silian_value -> Silian_options.supportsBundlingExtract = Silian_value));
 
-            ConfigSection enabledSection = new ConfigSection(configScreen, Text.translatable("key.quickshulker.config.category.enabled"));
-            enabledSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.quickShulkerBox"), options.quickShulkerBox, true).setSaveConsumer(value -> options.quickShulkerBox = value).setRequiresRestart());
-            enabledSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.quickCraftingTable"), options.quickCraftingTables, true).setSaveConsumer(value -> options.quickCraftingTables = value).setRequiresRestart());
-            enabledSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.quickStonecutter"), options.quickStonecutter, true).setSaveConsumer(value -> options.quickStonecutter = value).setRequiresRestart());
-            enabledSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.quickEChest"), options.quickEChest, true).setSaveConsumer(value -> options.quickEChest = value).setRequiresRestart());
+            ConfigSection Silian_enabledSection = new ConfigSection(Silian_configScreen, Text.translatable("key.quickshulker.config.category.enabled"));
+            Silian_enabledSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.quickShulkerBox"), Silian_options.quickShulkerBox, true).setSaveConsumer(Silian_value -> Silian_options.quickShulkerBox = Silian_value).setRequiresRestart());
+            Silian_enabledSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.quickCraftingTable"), Silian_options.quickCraftingTables, true).setSaveConsumer(Silian_value -> Silian_options.quickCraftingTables = Silian_value).setRequiresRestart());
+            Silian_enabledSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.quickStonecutter"), Silian_options.quickStonecutter, true).setSaveConsumer(Silian_value -> Silian_options.quickStonecutter = Silian_value).setRequiresRestart());
+            Silian_enabledSection.addConfigItem(new BooleanItem(Text.translatable("key.quickshulker.config.quickEChest"), Silian_options.quickEChest, true).setSaveConsumer(Silian_value -> Silian_options.quickEChest = Silian_value).setRequiresRestart());
 
-            return configScreen;
+            return Silian_configScreen;
         };
     }
 }

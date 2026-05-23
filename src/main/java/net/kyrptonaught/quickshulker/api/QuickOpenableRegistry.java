@@ -15,38 +15,38 @@ import java.util.function.BiFunction;
 public class QuickOpenableRegistry {
     private static final HashMap<Class<? extends ItemConvertible>, QuickShulkerData> quickies = new HashMap<>();
 
-    public static QuickShulkerData getQuickie(ItemConvertible item) {
-        if (item instanceof BlockItem) {
-            if (quickies.containsKey(((BlockItem) item).getBlock().getClass()))
-                return quickies.get(((BlockItem) item).getBlock().getClass());
+    public static QuickShulkerData getQuickie(ItemConvertible Silian_item) {
+        if (Silian_item instanceof BlockItem) {
+            if (quickies.containsKey(((BlockItem) Silian_item).getBlock().getClass()))
+                return quickies.get(((BlockItem) Silian_item).getBlock().getClass());
         }
-        return quickies.get(item.getClass());
+        return quickies.get(Silian_item.getClass());
     }
 
-    public static void register(Class<? extends ItemConvertible> quickItem, QuickShulkerData quickShulkerData) {
-        quickies.put(quickItem, quickShulkerData);
-    }
-
-    @Deprecated
-    public static void register(Class<? extends ItemConvertible> quickItem, Boolean requiresSingularStack, Boolean supportsBundleing, BiConsumer<PlayerEntity, ItemStack> consumer) {
-        register(quickItem, new QuickShulkerData(consumer, supportsBundleing));
+    public static void register(Class<? extends ItemConvertible> Silian_quickItem, QuickShulkerData Silian_quickShulkerData) {
+        quickies.put(Silian_quickItem, Silian_quickShulkerData);
     }
 
     @Deprecated
-    public static void register(Class<? extends ItemConvertible> quickItem, Boolean supportsBundleing, BiConsumer<PlayerEntity, ItemStack> consumer) {
-        register(quickItem, new QuickShulkerData(consumer, supportsBundleing));
+    public static void register(Class<? extends ItemConvertible> Silian_quickItem, Boolean Silian_requiresSingularStack, Boolean Silian_supportsBundleing, BiConsumer<PlayerEntity, ItemStack> Silian_consumer) {
+        register(Silian_quickItem, new QuickShulkerData(Silian_consumer, Silian_supportsBundleing));
     }
 
     @Deprecated
-    public static void register(Class<? extends ItemConvertible> quickItem, BiConsumer<PlayerEntity, ItemStack> consumer) {
-        register(quickItem, new QuickShulkerData(consumer, false));
+    public static void register(Class<? extends ItemConvertible> Silian_quickItem, Boolean Silian_supportsBundleing, BiConsumer<PlayerEntity, ItemStack> Silian_consumer) {
+        register(Silian_quickItem, new QuickShulkerData(Silian_consumer, Silian_supportsBundleing));
+    }
+
+    @Deprecated
+    public static void register(Class<? extends ItemConvertible> Silian_quickItem, BiConsumer<PlayerEntity, ItemStack> Silian_consumer) {
+        register(Silian_quickItem, new QuickShulkerData(Silian_consumer, false));
     }
 
     @SafeVarargs
     @Deprecated
-    public static void register(BiConsumer<PlayerEntity, ItemStack> consumer, Class<? extends ItemConvertible>... quickItems) {
-        for (Class<? extends ItemConvertible> block : quickItems) {
-            register(block, consumer);
+    public static void register(BiConsumer<PlayerEntity, ItemStack> Silian_consumer, Class<? extends ItemConvertible>... quickItems) {
+        for (Class<? extends ItemConvertible> Silian_block : quickItems) {
+            register(Silian_block, Silian_consumer);
         }
     }
 
@@ -63,8 +63,8 @@ public class QuickOpenableRegistry {
         }
 
         public void register() {
-            for (Class<? extends ItemConvertible> quickItem : quickItems)
-                QuickOpenableRegistry.register(quickItem, qsdata);
+            for (Class<? extends ItemConvertible> Silian_quickItem : quickItems)
+                QuickOpenableRegistry.register(Silian_quickItem, qsdata);
         }
 
         @SafeVarargs
@@ -73,33 +73,33 @@ public class QuickOpenableRegistry {
             return this;
         }
 
-        public Builder setOpenAction(BiConsumer<PlayerEntity, ItemStack> openAction) {
-            qsdata.openConsumer = openAction;
+        public Builder setOpenAction(BiConsumer<PlayerEntity, ItemStack> Silian_openAction) {
+            qsdata.openConsumer = Silian_openAction;
             return this;
         }
 
-        public Builder supportsBundleing(Boolean supportsBundleing) {
-            qsdata.supportsBundleing = supportsBundleing;
+        public Builder supportsBundleing(Boolean Silian_supportsBundleing) {
+            qsdata.supportsBundleing = Silian_supportsBundleing;
             return this;
         }
 
-        public Builder getBundleInv(BiFunction<PlayerEntity, ItemStack, Inventory> getBundleInv) {
-            qsdata.bundleInvGetter = getBundleInv;
+        public Builder getBundleInv(BiFunction<PlayerEntity, ItemStack, Inventory> Silian_getBundleInv) {
+            qsdata.bundleInvGetter = Silian_getBundleInv;
             return this;
         }
 
-        public Builder canBundleInsertItem(CanBundleInsertItemFunction canBundleInsertItem) {
-            qsdata.canBundleInsertItem = canBundleInsertItem;
+        public Builder canBundleInsertItem(CanBundleInsertItemFunction Silian_canBundleInsertItem) {
+            qsdata.canBundleInsertItem = Silian_canBundleInsertItem;
             return this;
         }
 
-        public Builder canOpenInHand(boolean canOpenInHand) {
-            qsdata.canOpenInHand = canOpenInHand;
+        public Builder canOpenInHand(boolean Silian_canOpenInHand) {
+            qsdata.canOpenInHand = Silian_canOpenInHand;
             return this;
         }
 
-        public Builder ignoreSingleStackCheck(Boolean ignoreSingleStackCheck) {
-            qsdata.ignoreSingleStackCheck = ignoreSingleStackCheck;
+        public Builder ignoreSingleStackCheck(Boolean Silian_ignoreSingleStackCheck) {
+            qsdata.ignoreSingleStackCheck = Silian_ignoreSingleStackCheck;
             return this;
         }
     }
